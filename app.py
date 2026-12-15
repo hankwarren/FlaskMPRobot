@@ -46,6 +46,9 @@ if __name__ == '__main__':
     # 'spawn' or 'fork' (Linux defaults to fork, which works well here)
     frame_queue = mp.Queue(maxsize=2)
     servo_queue = mp.Queue(maxsize=5)
+    ranger_queue = mp.Queue(maxsize=2)
+    motor_queue = mp.Queue(maxsize=2)
+
     stop_event = mp.Event()
 
     cam_proc = mp.Process(target=camera_worker, args=(frame_queue, stop_event), daemon=True)
