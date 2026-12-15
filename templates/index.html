@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiprocess OpenCV Camera + Servo Control</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #1e1e1e; color: white; }
+        img { border: 2px solid #555; border-radius: 8px; max-width: 90%; }
+        .controls { margin-top: 20px; }
+        input[type=range] { width: 300px; }
+    </style>
+</head>
+<body>
+    <h2>Live OpenCV Stream & Servo Control</h2>
+    <img src="{{ url_for('video_feed') }}" alt="Video Stream">
+    <div class="controls">
+        <label for="servoSlider">Servo Angle: <span id="angleVal">0</span>°</label><br>
+        <input type="range" id="servoSlider" min="-90" max="90" value="0" oninput="updateServo(this.value)">
+    </div>
+    <script>
+        function updateServo(angle) {
+            document.getElementById('angleVal').innerText = angle;
+            fetch('/set_servo', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({angle: parseInt(angle)})
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+import time
+import multiprocessing as mp
+from flask import Flask, Response, render_template, request, jsonify
+from camera_worker import camera_worker
+from servo_worker import servo_worker
+
+
+app = Flask(__name__)
+
+# HTML template for testing stream and servo controls
+
+def generate_mjpeg(frame_queue):
+    while True:
+        frame_bytes = frame_queue.get()
+        yield (b'--frame\r\n'
+               b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
+
+@app.route('/')
+def index():
+    return render_template('index.html', title='Home')
+
+@app.route('/video_feed')
+def video_feed():
+    return Response(generate_mjpeg(frame_queue),
+                    mimetype='multipart/x-mixed-replace; boundary=frame')
+
+@app.route('/set_servo', methods=['POST'])
+def set_servo():
+    data = request.get_json()
+    angle = data.get('angle', 0)
+    
+    # Flush older unexecuted commands so the servo moves to the most recent slider position
+    while not servo_queue.empty():
+        try:
+            servo_queue.get_nowait()
+        except mp.queues.Empty:
+            break
+            
+    servo_queue.put(angle)
+    return jsonify({"status": "ok", "angle": angle})
+
+# ---------------------------------------------------------
+# ENTRY POINT
+# ---------------------------------------------------------
+if __name__ == '__main__':
+    # 'spawn' or 'fork' (Linux defaults to fork, which works well here)
+    frame_queue = mp.Queue(maxsize=2)
+    servo_queue = mp.Queue(maxsize=5)
+    stop_event = mp.Event()
+
+    cam_proc = mp.Process(target=camera_worker, args=(frame_queue, stop_event), daemon=True)
+    srv_proc = mp.Process(target=servo_worker, args=(servo_queue, stop_event), daemon=True)
+
+    cam_proc.start()
+    srv_proc.start()
+
+    try:
+        # IMPORTANT: use_reloader=False prevents Flask from spawning duplicate processes
+        # and crashing with "Camera is already in use"
+        app.run(host='0.0.0.0', port=5000, debug=False, use_reloader=False, threaded=True)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        stop_event.set()
+        cam_proc.join(timeout=2)
+        srv_proc.join(timeout=2)
