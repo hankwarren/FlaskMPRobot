@@ -39,4 +39,4 @@ def camera_worker(frame_queue, stop_event):
             frame_queue.put(buffer.tobytes())
 
     finally:
-        picam2.release()
+        picam2.stop_recording()
