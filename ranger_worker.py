@@ -14,6 +14,8 @@ def ranger_worker(ranger_queue, stop_event):
   #GPIO.setwarnings(False)
 
   print('starting the rander_worker')
+  distance = get_distance_cm()
+  print(f'distance: {distance} cm')
 
   try:
     while not stop_event.is_set():
