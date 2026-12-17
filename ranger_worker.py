@@ -17,8 +17,11 @@ def ranger_worker(ranger_queue, stop_event):
   try:
     while not stop_event.is_set():
       req = ranger_queue.get(timeout=0.1)
+      print('from queue: ', req)
       distance = get_distance_cm()
+      print('distance: ', distance)
       ranger_queue.put(distance)
+      print('data put')
   except:
       pass
     
