@@ -10,7 +10,7 @@ TIMEOUT = 0.02
 
 def ranger_worker(ranger_queue, stop_event):
 
-  GPIO.setmode(GPIO.BCM)
+  #GPIO.setmode(GPIO.BCM)
   GPIO.setwarnings(False)
 
 
