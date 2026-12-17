@@ -45,7 +45,7 @@
         }
         function updateRangerServo(angle) {
             document.getElementById('rangerAngleVal').innerText = angle;
-            document.getElementById('rangerSlider').value = angle;
+            document.getElementById('rangerAngleSlider').value = angle;
             fetch('/set_ranger_angle', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
