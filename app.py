@@ -62,10 +62,12 @@ def distance():
     data = request.get_json()
     print('/distance: ', data)
 
+    print('send data to worker')
     ranger_queue.put(data)
 
+    print('get data from worker')
     d = ranger_queue.get()
-    print(f'distance: {distance}')
+    print(f'got distance: {distance}')
     return jsonify({"status":"ok", "distance": d})
 
 
