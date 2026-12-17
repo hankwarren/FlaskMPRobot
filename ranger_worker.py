@@ -1,23 +1,25 @@
 # for the Grove Ultrasonic Ranger (https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/)
 
 import time
-#import gpiozero as GPIO
+import gpiozero as GPIO
 import multiprocessing as mp
 
 
 SIG_PIN = 17  # BCM GPIO 17 (physical Pin 11)
 TIMEOUT = 0.02
 
-GPIO.setmode(GPIO.BCM)
-GPIO.setwarnings(False)
-
 def ranger_worker(ranger_queue, stop_event):
-    try:
-      while not stop_event.is_set():
-        req = ranger_queue.get(timeout=0.1)
-        distance = get_distance_cm()
-        ranger_queue.put(disance)
-    except:
+
+  GPIO.setmode(GPIO.BCM)
+  GPIO.setwarnings(False)
+
+
+  try:
+    while not stop_event.is_set():
+      req = ranger_queue.get(timeout=0.1)
+      distance = get_distance_cm()
+      ranger_queue.put(distance)
+  except:
       pass
     
 def get_distance_cm():

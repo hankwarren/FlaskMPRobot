@@ -33,7 +33,18 @@
     <button onclick="updateRangerServo(135)">Right (135°)</button>
   </div>
 
+  <div>
+    <button onclick="updateDistance()">Distance</button>
+  </div>
+
     <script>
+        function updateDistance() {
+            fetch('/distance', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: "do it"
+            })
+        }
         function updateCameraServo(angle) {
             document.getElementById('cameraAngleVal').innerText = angle;
             document.getElementById('cameraAngleSlider').value = angle;

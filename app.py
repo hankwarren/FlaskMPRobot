@@ -4,6 +4,7 @@ from flask import Flask, Response, render_template, request, jsonify
 #from camera_worker import camera_worker
 from picamera2_worker import camera_worker
 from servo_worker import servo_worker
+from ranger_worker import ranger_worker
 
 
 app = Flask(__name__)
@@ -56,7 +57,14 @@ def set_ranger_angle():
     servo_queue.put({"device": "ranger", "angle": angle})
     return jsonify({"status": "ok", "angle": angle})
 
+@app.route('/distance', method=['POST'])
+def distance():
+    data = request.get_json()
+    print('/distance: ', data)
 
+    ranger_queue.put("do it")
+    d = ranger_queue.get()
+    return jsonify({"distance": d})
 
 
 # ---------------------------------------------------------
@@ -73,9 +81,11 @@ if __name__ == '__main__':
 
     cam_proc = mp.Process(target=camera_worker, args=(frame_queue, stop_event), daemon=True)
     srv_proc = mp.Process(target=servo_worker, args=(servo_queue, stop_event), daemon=True)
+    ranger_proc = mp.Process(target=ranger_worker, args=(ranger_queue, stop_event), daemon=True)
 
     cam_proc.start()
     srv_proc.start()
+    ranger_proc.start()
 
     try:
         # IMPORTANT: use_reloader=False prevents Flask from spawning duplicate processes
@@ -87,3 +97,4 @@ if __name__ == '__main__':
         stop_event.set()
         cam_proc.join(timeout=2)
         srv_proc.join(timeout=2)
+        ranger_proc.join(timeout=2)
