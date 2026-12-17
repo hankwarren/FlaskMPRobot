@@ -14,7 +14,7 @@ def servo_worker(servo_queue, stop_event):
                 cmd = servo_queue.get(timeout=0.1)
                 print('command: ', cmd)
 
-                idevice = devices['camera']
+                idevice = devices[cmd['device']]
                 angle = cmd['angle']
                 print(f'servo: {idevice}  andlg: {angle}')
 
