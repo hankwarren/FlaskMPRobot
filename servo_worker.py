@@ -11,12 +11,13 @@ def servo_worker(servo_queue, stop_event):
             try:
                 # Wait briefly for a new angle command
                 cmd = servo_queue.get(timeout=0.1)
-                print(cmd)
+                print('command: ' + cmd)
                 print(f'angle: {cmd.device}: {cmd.angle}')
 
-    #            servo.angle = max(-90, min(90, angle))  # Clamp between -90 and 90
-            #except mp.queues.Empty:
-            except:
+                angle = max(-90, min(90, angle))  # Clamp between -90 and 90
+                kit.servo[0].angle = angle
+
+            except mp.queues.Empty:
                 continue
     finally:
         pass
