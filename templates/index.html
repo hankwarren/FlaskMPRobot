@@ -40,7 +40,9 @@
     <script>
         function updateDistance() {
             fetch('/distance', {
-                method: 'GET',
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({angle: parseInt(angle)})
             });
         }
         function updateCameraServo(angle) {
