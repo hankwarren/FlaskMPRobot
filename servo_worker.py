@@ -5,7 +5,7 @@ import multiprocessing as mp
 
 def servo_worker(servo_queue, stop_event):
     kit = ServoKit(channels=16)
-    devices = {"ranger", 0, "camera": 1}
+    devices = {"ranger": 0, "camera": 1}
 
     try:
         while not stop_event.is_set():
