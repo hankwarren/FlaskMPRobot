@@ -34,11 +34,11 @@
   </div>
 
   <div>
-    <button onclick="updateDistance()">Distance</button>
+    <button onclick="updateDistance(359)">Get Distance</button>
   </div>
 
     <script>
-        function updateDistance() {
+        function updateDistance(angle) {
             fetch('/distance', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
