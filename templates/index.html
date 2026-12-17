@@ -14,7 +14,7 @@
     <img src="{{ url_for('video_feed') }}" alt="Video Stream">
 
     <div class="controls">
-        <label for="servoSlider">Camera Angle: <span id="angleVal">90</span>°</label><br>
+        <label for="servoSlider">Camera Angle: <span id="cameraAngleVal">90</span>°</label><br>
         <input type="range" id="cameraAngleSlider" min="0" max="180" value="90" oninput="updateCameraServo(this.value)">
     </div>
     <div>
@@ -24,7 +24,7 @@
     </div>
 
     <div class="controls">
-        <label for="rangerSlider">Ranger Angle: <span id="angleVal">90</span>°</label><br>
+        <label for="rangerSlider">Ranger Angle: <span id="rangerAngleVal">90</span>°</label><br>
         <input type="range" id="rangleAngleSlider" min="0" max="180" value="90" oninput="updateRangerServo(this.value)">
     </div>
     <div>
