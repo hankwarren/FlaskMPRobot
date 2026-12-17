@@ -57,7 +57,7 @@ def set_ranger_angle():
     servo_queue.put({"device": "ranger", "angle": angle})
     return jsonify({"status": "ok", "angle": angle})
 
-@app.route('/distance', methods=['POST'])
+@app.route('/distance', methods=['GET'])
 def distance():
     data = request.get_json()
     print('/distance: ', data)
