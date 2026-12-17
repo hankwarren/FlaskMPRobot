@@ -25,6 +25,7 @@
     <script>
         function updateServo(angle) {
             document.getElementById('angleVal').innerText = angle;
+            document.getElementById('servoSlider').innerText = angle;
             fetch('/set_servo', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
