@@ -65,6 +65,7 @@ def distance():
     ranger_queue.put(data)
 
     d = ranger_queue.get()
+    print(f'distance: {distance}')
     return jsonify({"status":"ok", "distance": d})
 
 
