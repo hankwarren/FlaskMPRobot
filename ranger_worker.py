@@ -1,73 +1,56 @@
 # for the Grove Ultrasonic Ranger (https://wiki.seeedstudio.com/Grove-Ultrasonic_Ranger/)
 
 import time
-import gpiozero as GPIO
+from gpiozero import DigitalOutputDevice, DigitalInputDevice 
 import multiprocessing as mp
 
 
-SIG_PIN = 17  # BCM GPIO 17 (physical Pin 11)
+SIG_PIN = 5     # GPIO 5
 TIMEOUT = 0.02
 
 def ranger_worker(ranger_queue, stop_event):
-
-  #GPIO.setmode(GPIO.BCM)
-  #GPIO.setwarnings(False)
-
   print('starting the rander_worker')
-  distance = get_distance_cm()
-  print(f'distance: {distance} cm')
 
-  try:
-    while not stop_event.is_set():
-      req = ranger_queue.get()
-      print('from queue: ', req)
-      distance = get_distance_cm()
-      print('distance: ', distance)
-      ranger_queue.put(distance)
-      print('data put')
-  except:
-      pass
-    
+  while True:
+    thing = ranger_queue.get()
+
+    distance = get_distance_cm()
+    ranger_queue.put(distance)
+
+
 def get_distance_cm():
-  GPIO.setup(SIG_PIN, GPIO.OUT)
-  GPIO.output(SIG_PIN, False)
-  time.sleep(0.002)
+    # 1. Send a 10-microsecond trigger pulse
+    trig = DigitalOutputDevice(SIG_PIN)
+    trig.off()
+    time.sleep(0.000002)  # 2 µs settle
+    trig.on()
+    time.sleep(0.000010)  # 10 µs trigger pulse
+    trig.off()
+    trig.close()          # Release pin so it can become an input
 
-  # Send a short pulse to trigger the ultrasonic burst
-  GPIO.output(SIG_PIN, True)
-  time.sleep(0.00001)
-  GPIO.output(SIG_PIN, False)
+    # 2. Listen for the echo pulse on the same pin
+    echo = DigitalInputDevice(SIG_PIN)
+    
+    # Wait for echo pin to go HIGH (with timeout)
+    timeout = time.monotonic() + 0.05
+    while not echo.value:
+        if time.monotonic() > timeout:
+            echo.close()
+            return None
 
-  # Switch to input and time the echo pulse
-  GPIO.setup(SIG_PIN, GPIO.IN)
-  start_time = time.time()
-  watch_start = start_time
+    pulse_start = time.monotonic()
 
-  while GPIO.input(SIG_PIN) == 0:
-    start_time = time.time()
-    if start_time - watch_start > TIMEOUT:
-      return None
+    # Wait for echo pin to go LOW (with timeout)
+    timeout = time.monotonic() + 0.05
+    while echo.value:
+        if time.monotonic() > timeout:
+            echo.close()
+            return None
 
-  end_time = start_time
-  watch_echo = start_time
-  while GPIO.input(SIG_PIN) == 1:
-    end_time = time.time()
-    if end_time - watch_echo > TIMEOUT:
-      return None
+    pulse_end = time.monotonic()
+    echo.close()
 
-  duration = end_time - start_time
-  # Sound travels ~34,300 cm/s; divide by 2 for round-trip distance
-  return (duration * 34300) / 2
-
-
-
-#try:
-#  while True:
-#    dist = get_distance_cm()
-#    if dist is not None:
-#      print(f"Distance: {dist:.1f} cm")
-#    else:
-#      print("Out of range / timeout")
-#    time.sleep(0.5)
-#except KeyboardInterrupt:
-#  GPIO.cleanup()
+    # 3. Calculate distance (speed of sound = 34300 cm/s, divided by 2 for round trip)
+    pulse_duration = pulse_end - pulse_start
+    distance_cm = (pulse_duration * 34300) / 2
+    return round(distance_cm, 1)
