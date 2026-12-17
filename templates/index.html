@@ -12,21 +12,41 @@
 <body>
     <h2>Live OpenCV Stream & Servo Control</h2>
     <img src="{{ url_for('video_feed') }}" alt="Video Stream">
+
     <div class="controls">
-        <label for="servoSlider">Servo Angle: <span id="angleVal">90</span>°</label><br>
-        <input type="range" id="servoSlider" min="0" max="180" value="90" oninput="updateServo(this.value)">
+        <label for="servoSlider">Camera Angle: <span id="angleVal">90</span>°</label><br>
+        <input type="range" id="cameraAngleSlider" min="0" max="180" value="90" oninput="updateCameraServo(this.value)">
     </div>
     <div>
-    <button onclick="updateServo(45)">Left (45°)</button>
-    <button onclick="updateServo(90)">Center (90°)</button>
-    <button onclick="updateServo(135)">Right (135°)</button>
+    <button onclick="updateCameraServo(45)">Left (45°)</button>
+    <button onclick="updateCameraServo(90)">Center (90°)</button>
+    <button onclick="updateCameraServo(135)">Right (135°)</button>
+    </div>
+
+    <div class="controls">
+        <label for="rangerSlider">Ranger Angle: <span id="angleVal">90</span>°</label><br>
+        <input type="range" id="rangleAngleSlider" min="0" max="180" value="90" oninput="updateRangerServo(this.value)">
+    </div>
+    <div>
+    <button onclick="updateRangerServo(45)">Left (45°)</button>
+    <button onclick="updateRangerServo(90)">Center (90°)</button>
+    <button onclick="updateRangerServo(135)">Right (135°)</button>
   </div>
 
     <script>
-        function updateServo(angle) {
-            document.getElementById('angleVal').innerText = angle;
-            document.getElementById('servoSlider').value = angle;
-            fetch('/set_servo', {
+        function updateCameraServo(angle) {
+            document.getElementById('cameraAngleVal').innerText = angle;
+            document.getElementById('cameraAngleSlider').value = angle;
+            fetch('/set_camera_angle', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({angle: parseInt(angle)})
+            });
+        }
+        function updateRangerServo(angle) {
+            document.getElementById('rangerAngleVal').innerText = angle;
+            document.getElementById('rangerSlider').value = angle;
+            fetch('/set_ranger_angle', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({angle: parseInt(angle)})

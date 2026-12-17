@@ -25,8 +25,8 @@ def video_feed():
     return Response(generate_mjpeg(frame_queue),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 
-@app.route('/set_servo', methods=['POST'])
-def set_servo():
+@app.route('/set_camera_angle', methods=['POST'])
+def set_camera_angle():
     data = request.get_json()
     angle = data.get('angle', 0)
     
@@ -39,6 +39,25 @@ def set_servo():
             
     servo_queue.put({"device": "camera", "angle": angle})
     return jsonify({"status": "ok", "angle": angle})
+
+
+@app.route('/set_ranger_angle', methods=['POST'])
+def set_ranger_angle():
+    data = request.get_json()
+    angle = data.get('angle', 0)
+    
+    # Flush older unexecuted commands so the servo moves to the most recent slider position
+    while not servo_queue.empty():
+        try:
+            servo_queue.get_nowait()
+        except mp.queues.Empty:
+            break
+            
+    servo_queue.put({"device": "ranger", "angle": angle})
+    return jsonify({"status": "ok", "angle": angle})
+
+
+
 
 # ---------------------------------------------------------
 # ENTRY POINT
