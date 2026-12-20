@@ -10,7 +10,18 @@ while True:
     motor_b.forward(0.6)
     sleep(2)
 
+    for s in range(10):
+        motor_a.forward(s / 10)
+        motor_b.forward(s / 10)
+        sleep(2)
+
     # Reverse at 40% speed
     motor_a.backward(0.4)
     motor_b.backward(0.4)
     sleep(2)
+
+    for s in range(10):
+        motor_a.backward(s / 10)
+        motor_b.backward(s / 10)
+        sleep(2)
+
