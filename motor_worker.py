@@ -1,7 +1,17 @@
 # control the L298N device
 from gpiozero import Motor
+import debugpy
+
 
 def motor_worker(motor_queue, stop_event):
+
+    # Allow other computers to attach to debugpy at this IP address and port.
+    debugpy.listen(("0.0.0.0", 5678))
+    print("Waiting for debugger attach...")
+    debugpy.wait_for_client()  # Pauses execution until you connect
+
+
+
     motor_a = Motor(forward=17, backward=27, enable=13)
     motor_b = Motor(forward=22, backward=23, enable=12)
     
