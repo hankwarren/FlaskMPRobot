@@ -40,6 +40,7 @@ def camera_worker(frame_queue, stop_event):
                     pass
                     
             frame_queue.put(buffer.tobytes())
-
+    except:
+        print('camera_worker exception')
     finally:
         cap.release()

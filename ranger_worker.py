@@ -12,10 +12,13 @@ def ranger_worker(ranger_queue, stop_event):
   print('starting the rander_worker')
 
   while True:
-    thing = ranger_queue.get()
+    try:
+        thing = ranger_queue.get()
 
-    distance = get_distance_cm()
-    ranger_queue.put(distance)
+        distance = get_distance_cm()
+        ranger_queue.put(distance)
+    except:
+        print('ranger_worker exception')
 
 
 def get_distance_cm():
