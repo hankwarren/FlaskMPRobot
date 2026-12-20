@@ -79,8 +79,8 @@
             });
         }
         function updateSpeed(speed) {
-            document.getElementById('speedVal').innerText = angle;
-            document.getElementById('speedSlider').value = angle;
+            document.getElementById('speedVal').innerText = speed;
+            document.getElementById('speedSlider').value = speed;
             fetch('/move_it', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},

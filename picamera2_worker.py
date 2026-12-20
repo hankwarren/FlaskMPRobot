@@ -38,6 +38,7 @@ def camera_worker(frame_queue, stop_event):
                     pass
                     
             frame_queue.put(buffer.tobytes())
-
+    except:
+        print('picamera2 exception')
     finally:
         picam2.stop_recording()
