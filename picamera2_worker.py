@@ -6,7 +6,7 @@ import cv2
 def camera_worker(frame_queue, stop_event):
     print('starting camera_worker (pi)')
     picam2 = Picamera2()
-    config = picam2.create_video_configuration(main={"size": (640, 480),
+    config = picam2.create_video_configuration(main={"size": (320, 240),
                                                     "format": "RGB888"},
                                                     transform=Transform(hflip=1, vflip=1))
     picam2.configure(config)

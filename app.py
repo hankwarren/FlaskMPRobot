@@ -1,8 +1,13 @@
+from device_detect import is_raspberry_pi
+if not is_raspberry_pi():
+    from camera_worker import camera_worker
+else:
+    from picamera2_worker import camera_worker
+
 import time
 import multiprocessing as mp
 from flask import Flask, Response, render_template, request, jsonify
-#from camera_worker import camera_worker
-from picamera2_worker import camera_worker
+
 from servo_worker import servo_worker
 from ranger_worker import ranger_worker
 from motor_worker import motor_worker
