@@ -25,12 +25,12 @@ def motor_worker(motor_queue, stop_event):
                     motor_b.backward(speed)
                 elif where['direction'] == 'left':
                     last_direction = where['direction']
-                    motor_a.left(speed)
-                    motor_b.left(speed)
+                    motor_a.forward(speed)
+                    motor_b.backward(speed)
                 elif where['direction'] == 'right':
                     last_direction = where['direction']
-                    motor_a.right(speed)
-                    motor_b.right(speed)
+                    motor_a.backward(speed)
+                    motor_b.forward(speed)
                 else: # stop
                     motor_a.stop()
                     motor_b.stop()
@@ -44,12 +44,12 @@ def motor_worker(motor_queue, stop_event):
                     motor_a.backward(speed)
                     motor_b.backward(speed)
                 elif last_direction == 'left':
-                    motor_a.left(speed)
-                    motor_b.left(speed)
+                    motor_a.forward(speed)
+                    motor_b.backward(speed)
                 elif last_direction == 'right':
                     last_direction = where['direction']
-                    motor_a.right(speed)
-                    motor_b.right(speed)
+                    motor_a.backward(speed)
+                    motor_b.forward(speed)
 
             else:
                 print(f'cmd: {where}', flush=True)
