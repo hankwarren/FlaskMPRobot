@@ -21,5 +21,7 @@ def servo_worker(servo_queue, stop_event):
 
             except mp.queues.Empty:
                 continue
+    except:
+        print('servo_worker exception')
     finally:
         pass
