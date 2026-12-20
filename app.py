@@ -4,7 +4,6 @@ if not is_raspberry_pi():
 else:
     from picamera2_worker import camera_worker
 
-import time
 import multiprocessing as mp
 from flask import Flask, Response, render_template, request, jsonify
 
