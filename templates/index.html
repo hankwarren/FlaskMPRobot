@@ -80,15 +80,12 @@
         }
         function updateSpeed(speed) {
             s = parseFloat(speed)
-            console.log(`parsed speed ${s}`)
-            speed = 0.5;
             document.getElementById('speedVal').innerText = speed;
             document.getElementById('speedSlider').value = speed;
-            console.log(`updateSpeed: ${speed}`)
             fetch('/move_it', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({cmd: 'speed', speed: toString(speed)})
+                body: JSON.stringify({cmd: 'speed', speed: speed})
             });
         }
         function updateDirection(d) {
