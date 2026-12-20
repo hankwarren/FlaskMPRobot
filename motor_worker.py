@@ -10,7 +10,7 @@ def motor_worker(motor_queue, stop_event):
 
         while not stop_event.is_set():
             where = motor_queue.get()
-            print(f'where: {where}')
+            print(f'where: {where}', flush=True)
 
             if where['cmd'] == 'direction':
                 if where['direction'] == 'forward':
@@ -25,7 +25,7 @@ def motor_worker(motor_queue, stop_event):
                 elif where['direction'] == 'right':
                     motor_a.right(speed)
                     motor_b.right(speed)
-                elif where['direction'] == 'stop':
+                else: # stop
                     motor_a.stop()
                     motor_b.stop()
 
@@ -33,6 +33,6 @@ def motor_worker(motor_queue, stop_event):
                 speed = where['speed']
 
             else:
-                print(f'cmd: {where}')
+                print(f'cmd: {where}', flush=True)
     except:
         pass
