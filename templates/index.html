@@ -84,7 +84,7 @@
             });
         }
         function updateDirection(d) {
-            fetch('/set_ranger_angle', {
+            fetch('/move_it', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({cmd: 'direction', direction: d})
