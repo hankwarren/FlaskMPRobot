@@ -7,6 +7,8 @@ def motor_worker(motor_queue, stop_event):
     
     try:
         speed = 0.5
+        motor_a.forward(speed)
+        motor_b.forward(speed)
 
         while not stop_event.is_set():
             where = motor_queue.get()
