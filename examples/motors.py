@@ -4,12 +4,13 @@ from time import sleep
 motor_a = Motor(forward=17, backward=27, enable=13)
 motor_b = Motor(forward=22, backward=23, enable=12)
 
-# Run both motors forward at 60% speed
-motor_a.forward(0.6)
-motor_b.forward(0.6)
-sleep(2)
+while True:
+    # Run both motors forward at 60% speed
+    motor_a.forward(0.6)
+    motor_b.forward(0.6)
+    sleep(2)
 
-# Reverse at 40% speed
-motor_a.backward(0.4)
-motor_b.backward(0.4)
-sleep(2)
+    # Reverse at 40% speed
+    motor_a.backward(0.4)
+    motor_b.backward(0.4)
+    sleep(2)
