@@ -100,6 +100,7 @@ if __name__ == '__main__':
     cam_proc.start()
     srv_proc.start()
     ranger_proc.start()
+    motor_proc.start()
 
     try:
         # IMPORTANT: use_reloader=False prevents Flask from spawning duplicate processes
@@ -112,3 +113,4 @@ if __name__ == '__main__':
         cam_proc.join(timeout=2)
         srv_proc.join(timeout=2)
         ranger_proc.join(timeout=2)
+        motor_proc.join(timeout=2)
