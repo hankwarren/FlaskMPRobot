@@ -81,7 +81,7 @@
         function updateSpeed(speed) {
             document.getElementById('speedVal').innerText = speed;
             document.getElementById('speedSlider').value = speed;
-            console.log('updateSpeed: ${speed}')
+            console.log(`updateSpeed: ${speed}`)
             fetch('/move_it', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
