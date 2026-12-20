@@ -71,7 +71,7 @@ def distance():
     print(f'got distance: {distance}')
     return jsonify({"status":"ok", "distance": d})
 
-@app.route('/move_it', methos=['POST'])
+@app.route('/move_it', methods=['POST'])
 def move_it():
     data = request.get_json()
     print('/move_it: ', data)
