@@ -1,6 +1,7 @@
 import cv2
 
 def camera_worker(frame_queue, stop_event):
+    print('starting camera_worker (opencv)')
     cap = cv2.VideoCapture(0)
 
     if not cap.isOpened():

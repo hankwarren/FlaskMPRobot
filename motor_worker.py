@@ -3,6 +3,8 @@ from gpiozero import Motor
 
 
 def motor_worker(motor_queue, stop_event):
+    print('starting motor_worker')
+
     motor_a = Motor(forward=17, backward=27, enable=13)
     motor_b = Motor(forward=22, backward=23, enable=12)
     

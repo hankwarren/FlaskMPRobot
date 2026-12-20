@@ -4,6 +4,7 @@ from libcamera import Transform
 import cv2
 
 def camera_worker(frame_queue, stop_event):
+    print('starting camera_worker (pi)')
     picam2 = Picamera2()
     config = picam2.create_video_configuration(main={"size": (640, 480),
                                                     "format": "RGB888"},

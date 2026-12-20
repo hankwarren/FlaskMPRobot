@@ -107,7 +107,7 @@ if __name__ == '__main__':
         # and crashing with "Camera is already in use"
         app.run(host='0.0.0.0', port=5000, debug=False, use_reloader=False, threaded=True)
     except KeyboardInterrupt:
-        pass
+        print('KeyboardInterrupt')
     finally:
         stop_event.set()
         cam_proc.join(timeout=2)

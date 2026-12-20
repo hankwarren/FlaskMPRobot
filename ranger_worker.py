@@ -9,7 +9,7 @@ SIG_PIN = 5     # GPIO 5
 TIMEOUT = 0.02
 
 def ranger_worker(ranger_queue, stop_event):
-  print('starting the rander_worker')
+  print('starting ranger_worker')
 
   while True:
     try:

@@ -4,6 +4,7 @@ import multiprocessing as mp
 
 
 def servo_worker(servo_queue, stop_event):
+    print('starting servo_worker')
     kit = ServoKit(channels=16)
     devices = {"ranger": 0, "camera": 1}
 
