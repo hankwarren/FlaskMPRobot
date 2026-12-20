@@ -8,8 +8,7 @@ def motor_worker(motor_queue, stop_event):
     
     try:
         speed = 0.5
-        motor_a.forward(speed)
-        motor_b.forward(speed)
+        last_direction = "forward"
 
         while not stop_event.is_set():
             where = motor_queue.get()
@@ -17,15 +16,19 @@ def motor_worker(motor_queue, stop_event):
 
             if where['cmd'] == 'direction':
                 if where['direction'] == 'forward':
+                    last_direction = where['direction']
                     motor_a.forward(speed)
                     motor_b.forward(speed)
                 elif where['direction'] == 'backward':
+                    last_direction = where['direction']
                     motor_a.backward(speed)
                     motor_b.backward(speed)
                 elif where['direction'] == 'left':
+                    last_direction = where['direction']
                     motor_a.left(speed)
                     motor_b.left(speed)
                 elif where['direction'] == 'right':
+                    last_direction = where['direction']
                     motor_a.right(speed)
                     motor_b.right(speed)
                 else: # stop
@@ -34,6 +37,19 @@ def motor_worker(motor_queue, stop_event):
 
             elif where['cmd'] == 'speed':
                 speed = where['speed']
+                if last_direction == 'forward':
+                    motor_a.forward(speed)
+                    motor_b.forward(speed)
+                elif last_direction == 'backward':
+                    motor_a.backward(speed)
+                    motor_b.backward(speed)
+                elif last_direction == 'left':
+                    motor_a.left(speed)
+                    motor_b.left(speed)
+                elif last_direction == 'right':
+                    last_direction = where['direction']
+                    motor_a.right(speed)
+                    motor_b.right(speed)
 
             else:
                 print(f'cmd: {where}', flush=True)
