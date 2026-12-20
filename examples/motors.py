@@ -3,6 +3,7 @@ from time import sleep
 
 motor_a = Motor(forward=17, backward=27, enable=13)
 motor_b = Motor(forward=22, backward=23, enable=12)
+speeds = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
 
 while True:
     # Run both motors forward at 60% speed
@@ -10,7 +11,7 @@ while True:
     motor_b.forward(0.6)
     sleep(2)
 
-    for s in range(10):
+    for s in speeds:
         motor_a.forward(s / 10)
         motor_b.forward(s / 10)
         sleep(2)
@@ -20,7 +21,7 @@ while True:
     motor_b.backward(0.4)
     sleep(2)
 
-    for s in range(10):
+    for s in speeds:
         motor_a.backward(s / 10)
         motor_b.backward(s / 10)
         sleep(2)
