@@ -84,7 +84,7 @@
             fetch('/move_it', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({cmd: 'speed', speed: parseFloat(speed)})
+                body: JSON.stringify({cmd: 'speed', speed: speed})
             });
         }
         function updateDirection(d) {
