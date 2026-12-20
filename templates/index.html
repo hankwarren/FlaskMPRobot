@@ -79,6 +79,8 @@
             });
         }
         function updateSpeed(speed) {
+            s = parseFloat(speed)
+            console.log(`parsed speed ${s}`)
             speed = 0.5;
             document.getElementById('speedVal').innerText = speed;
             document.getElementById('speedSlider').value = speed;
