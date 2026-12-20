@@ -14,29 +14,40 @@
     <img src="{{ url_for('video_feed') }}" alt="Video Stream">
 
     <div class="controls">
-        <label for="servoSlider">Camera Angle: <span id="cameraAngleVal">90</span>°</label><br>
-        <input type="range" id="cameraAngleSlider" min="0" max="180" value="90" oninput="updateCameraServo(this.value)">
+        <label for="cameraSlider">Camera Angle: <span id="cameraAngleVal">90</span>°</label><br>
+        <input type="range" id="cameraSlider" min="0" max="180" value="90" oninput="updateCameraServo(this.value)">
     </div>
     <div>
-    <button onclick="updateCameraServo(45)">Left (45°)</button>
-    <button onclick="updateCameraServo(90)">Center (90°)</button>
-    <button onclick="updateCameraServo(135)">Right (135°)</button>
+        <button onclick="updateCameraServo(45)">Left (45°)</button>
+        <button onclick="updateCameraServo(90)">Center (90°)</button>
+        <button onclick="updateCameraServo(135)">Right (135°)</button>
     </div>
 
     <div class="controls">
         <label for="rangerSlider">Ranger Angle: <span id="rangerAngleVal">90</span>°</label><br>
-        <input type="range" id="rangerAngleSlider" min="0" max="180" value="90" oninput="updateRangerServo(this.value)">
+        <input type="range" id="rangeSlider" min="0" max="180" value="90" oninput="updateRangerServo(this.value)">
     </div>
     <div>
-    <button onclick="updateRangerServo(45)">Left (45°)</button>
-    <button onclick="updateRangerServo(90)">Center (90°)</button>
-    <button onclick="updateRangerServo(135)">Right (135°)</button>
+        <button onclick="updateRangerServo(45)">Left (45°)</button>
+        <button onclick="updateRangerServo(90)">Center (90°)</button>
+        <button onclick="updateRangerServo(135)">Right (135°)</button>
+    </div>
+
+    <div class="controls">
+        <label for="speedSlider">Speed: <span id="speedVal">0.5</span></label><br>
+        <input type="range" id="speedSlider" min="0.2" max="0.9" value="0.5" oninput="updateSpeed(this.value)">
+    </div>
+    <div>
+        <button onclick="updateDirection('left')">Left</button>
+        <button onclick="updateDirection('right')">Right</button>
+        <button onclick="updateDirection('forward')">Forward</button>
+        <button onclick="updateDirection('backward')">Backward</button>
+        <button onclick="updateDirection('stop')">Stop</button>
   </div>
 
   <div>
     <button onclick="updateDistance(359)">Get Distance</button>
   </div>
-
     <script>
         function updateDistance(angle) {
             fetch('/distance', {
@@ -47,7 +58,7 @@
         }
         function updateCameraServo(angle) {
             document.getElementById('cameraAngleVal').innerText = angle;
-            document.getElementById('cameraAngleSlider').value = angle;
+            document.getElementById('cameraSlider').value = angle;
             fetch('/set_camera_angle', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
@@ -56,11 +67,27 @@
         }
         function updateRangerServo(angle) {
             document.getElementById('rangerAngleVal').innerText = angle;
-            document.getElementById('rangerAngleSlider').value = angle;
+            document.getElementById('rangerSlider').value = angle;
             fetch('/set_ranger_angle', {
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({angle: parseInt(angle)})
+            });
+        }
+        function updateSpeed(speed) {
+            document.getElementById('speedVal').innerText = angle;
+            document.getElementById('speedSlider').value = angle;
+            fetch('/move_it', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({cmd: 'speed', speed: parseFloat(speed)})
+            });
+        }
+        function updateDirection(d) {
+            fetch('/set_ranger_angle', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({cmd: 'direction', direction: d})
             });
         }
     </script>

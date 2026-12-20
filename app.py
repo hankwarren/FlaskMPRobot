@@ -5,6 +5,7 @@ from flask import Flask, Response, render_template, request, jsonify
 from picamera2_worker import camera_worker
 from servo_worker import servo_worker
 from ranger_worker import ranger_worker
+from motor_worker import motor_worker
 
 
 app = Flask(__name__)
@@ -70,6 +71,14 @@ def distance():
     print(f'got distance: {distance}')
     return jsonify({"status":"ok", "distance": d})
 
+@app.route('/move_it', methos=['POST'])
+def move_it():
+    data = request.get_json()
+    print('/move_it: ', data)
+    motor_queue.put(data)
+    return jsonify({"status":"ok"})
+
+
 
 # ---------------------------------------------------------
 # ENTRY POINT
@@ -86,6 +95,7 @@ if __name__ == '__main__':
     cam_proc = mp.Process(target=camera_worker, args=(frame_queue, stop_event), daemon=True)
     srv_proc = mp.Process(target=servo_worker, args=(servo_queue, stop_event), daemon=True)
     ranger_proc = mp.Process(target=ranger_worker, args=(ranger_queue, stop_event), daemon=True)
+    motor_proc = mp.Process(target=motor_worker, args=(motor_queue, stop_event), daemon=True)
 
     cam_proc.start()
     srv_proc.start()
