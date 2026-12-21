@@ -49,7 +49,6 @@ def motor_worker(motor_queue, stop_event):
                     motor_a.forward(speed)
                     motor_b.backward(speed)
                 elif last_direction == 'right':
-                    last_direction = where['direction']
                     motor_a.backward(speed)
                     motor_b.forward(speed)
 
