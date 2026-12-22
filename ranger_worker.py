@@ -44,7 +44,7 @@ def get_distance_cm():
     while not echo.value:
         if time.monotonic() > timeout:
             echo.close()
-            print('echo: timeout')
+            print('first echo: timeout')
             return None
 
     pulse_start = time.monotonic()
@@ -54,7 +54,7 @@ def get_distance_cm():
     while echo.value:
         if time.monotonic() > timeout:
             echo.close()
-            print(f'pulse_start: {pulse_start} timeout: {timeout}')
+            print(f'second echo timeout pulse_start: {pulse_start} timeout: {timeout}')
             return None
 
     pulse_end = time.monotonic()
