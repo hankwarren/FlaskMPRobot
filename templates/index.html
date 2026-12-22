@@ -32,6 +32,10 @@
         <button onclick="updateRangerServo(90)">Center (90°)</button>
         <button onclick="updateRangerServo(135)">Right (135°)</button>
     </div>
+    <div>
+    <label for="distanceButton">Distance: <span id="distanceVal">?</span></label>
+    <button onclick="updateDistance(359)">Get Distance</button>
+    </div>
 
     <div class="controls">
         <label for="speedSlider">Speed: <span id="speedVal">0.5</span></label><br>
@@ -50,7 +54,7 @@
   </div>
 
   <div>
-    <button onclick="updateDistance(-1)">Get Distance</button>
+    <button onclick="updateDistance(359)">Get Distance</button>
   </div>
     <script>
         function updateDistance(angle) {

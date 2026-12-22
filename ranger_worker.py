@@ -2,7 +2,7 @@
 
 import time
 from gpiozero import DigitalOutputDevice, DigitalInputDevice 
-import multiprocessing as mp
+from flask import jsonify
 
 
 SIG_PIN = 5     # GPIO 5
@@ -19,7 +19,7 @@ def ranger_worker(ranger_queue, stop_event):
         distance = get_distance_cm()
 
         print('return distance')
-        ranger_queue.put(distance)
+        ranger_queue.put( jsonify({'distance': distance}))
     except:
         print('ranger_worker exception')
 
