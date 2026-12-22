@@ -19,7 +19,7 @@ def ranger_worker(ranger_queue, stop_event):
         distance = get_distance_cm()
 
         print('return distance')
-        ranger_queue.put( jsonify({'distance': distance}))
+        ranger_queue.put( {'distance': distance} )
     except:
         print('ranger_worker exception')
 
