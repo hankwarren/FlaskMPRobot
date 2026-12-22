@@ -18,15 +18,13 @@ def ranger_worker(ranger_queue, stop_event):
 
         distance = get_distance_cm()
 
-        print('return distance')
+        print(f'return distance {distance}')
         ranger_queue.put( {'distance': distance} )
     except:
         print('ranger_worker exception')
 
 
 def get_distance_cm():
-    print('get_distance_cm')
-
     # 1. Send a 10-microsecond trigger pulse
     trig = DigitalOutputDevice(SIG_PIN)
     trig.off()
