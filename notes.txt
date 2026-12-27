@@ -1,0 +1,4 @@
+To diagnose the connection problem:
+
+nmcli device wifi connect "YOUR_PI_SSID" password "YOUR_PASSWORD"
+
