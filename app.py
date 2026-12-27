@@ -67,12 +67,15 @@ def distance():
     data = request.get_json()
     print('/distance: ', data)
 
-    print('send data to worker')
+    print('trigger distance_worker')
     ranger_queue.put(data)
 
-    print('get data from worker')
+    print('get distance from worker')
+
     d = ranger_queue.get()
-    print(f'got distance: {distance}')
+
+    print(f'got distance: {d}')
+
     return jsonify({"status":"ok", "distance": d})
 
 @app.route('/move_it', methods=['POST'])

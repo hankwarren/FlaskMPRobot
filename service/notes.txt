@@ -1,0 +1,13 @@
+the service should define how to get the to run on boot.
+
+Remember to install the service by copying the file
+to /etc/systemdsystem/flaskapp.service
+
+copy this to
+/etc/systemd/service
+
+
+sudo systemctl daemon-reload
+sudo systemctl enable flaskapp.service
+sudo systemctl start flaskapp.service
+

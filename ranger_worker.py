@@ -2,7 +2,7 @@
 
 import time
 from gpiozero import DigitalOutputDevice, DigitalInputDevice 
-import multiprocessing as mp
+from flask import jsonify
 
 
 SIG_PIN = 5     # GPIO 5
@@ -14,9 +14,12 @@ def ranger_worker(ranger_queue, stop_event):
   while True:
     try:
         thing = ranger_queue.get()
+        print(f'trigger the ranger: {thing}')
 
         distance = get_distance_cm()
-        ranger_queue.put(distance)
+
+        print(f'return distance {distance}')
+        ranger_queue.put( {'distance': distance} )
     except:
         print('ranger_worker exception')
 
@@ -39,6 +42,7 @@ def get_distance_cm():
     while not echo.value:
         if time.monotonic() > timeout:
             echo.close()
+            print('first echo: timeout')
             return None
 
     pulse_start = time.monotonic()
@@ -48,10 +52,13 @@ def get_distance_cm():
     while echo.value:
         if time.monotonic() > timeout:
             echo.close()
+            print(f'second echo timeout pulse_start: {pulse_start} timeout: {timeout}')
             return None
 
     pulse_end = time.monotonic()
     echo.close()
+
+    print(f'pulse width: {pulse_end - pulse_start}')
 
     # 3. Calculate distance (speed of sound = 34300 cm/s, divided by 2 for round trip)
     pulse_duration = pulse_end - pulse_start
